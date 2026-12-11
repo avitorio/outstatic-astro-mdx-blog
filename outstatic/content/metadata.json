@@ -1,6 +1,6 @@
 {
   "commit": "",
-  "generated": "Fri, 11 Dec 2026 18:15:10 GMT",
+  "generated": "Fri, 11 Dec 2026 20:17:33 GMT",
   "metadata": [
     {
       "__outstatic": {
@@ -33,32 +33,65 @@
     },
     {
       "__outstatic": {
-        "commit": "b6c902487c68c03e17c3049c693ca4c7bfbd58c2",
-        "hash": "1557379319",
-        "path": "outstatic/content/posts/drafts-stay-hidden.mdx"
+        "commit": "fde361a16cb9695d9064cc5ef33bb116b4468a09",
+        "hash": "1173125211",
+        "path": "outstatic/content/posts/organizing-posts-with-tags-and-authors.mdx"
+      },
+      "author": {
+        "name": "Alex Morgan",
+        "picture": "/images/avatar-alex-morgan.svg"
+      },
+      "collection": "posts",
+      "coverImage": "/images/cover-tags.jpg",
+      "description": "How tags and authors are stored, which pages they generate, and a few habits that keep a growing blog easy to browse.",
+      "publishedAt": "2026-10-20T08:15:00.000Z",
+      "seoTitle": "How tags and author pages work in this blog template",
+      "slug": "organizing-posts-with-tags-and-authors",
+      "status": "published",
+      "tags": [
+        {
+          "label": "Writing",
+          "value": "writing"
+        },
+        {
+          "label": "Workflow",
+          "value": "workflow"
+        }
+      ],
+      "title": "Organizing posts with tags and authors"
+    },
+    {
+      "__outstatic": {
+        "commit": "1e424abc5f2f3b0dab1141f9f7c699acc290dd00",
+        "hash": "649109204",
+        "path": "outstatic/content/posts/writing-rich-posts-with-mdx-components.mdx"
       },
       "author": {
         "name": "Sam Rivera",
         "picture": "/images/avatar-sam-rivera.svg"
       },
       "collection": "posts",
-      "coverImage": "/images/cover-welcome.jpg",
-      "description": "This sample post is a draft. It lives in the repository but never appears on the site, in the RSS feed or in the sitemap.",
-      "publishedAt": "2026-12-03T11:00:00.000Z",
-      "seoTitle": "How drafts are kept off the published site",
-      "slug": "drafts-stay-hidden",
-      "status": "draft",
+      "coverImage": "/images/cover-mdx.jpg",
+      "description": "Callouts, steps, tabs, figures, pull quotes, link cards and badges: what each component is for and the exact MDX to use it.",
+      "publishedAt": "2026-11-25T16:45:00.000Z",
+      "seoTitle": "MDX components for blog posts: callouts, steps, tabs and more",
+      "slug": "writing-rich-posts-with-mdx-components",
+      "status": "published",
       "tags": [
         {
-          "label": "Workflow",
-          "value": "workflow"
+          "label": "MDX",
+          "value": "mdx"
         },
         {
-          "label": "Outstatic",
-          "value": "outstatic"
+          "label": "Writing",
+          "value": "writing"
+        },
+        {
+          "label": "Astro",
+          "value": "astro"
         }
       ],
-      "title": "Drafts stay hidden"
+      "title": "Writing rich posts with MDX components"
     },
     {
       "__outstatic": {
@@ -95,35 +128,6 @@
     },
     {
       "__outstatic": {
-        "commit": "fde361a16cb9695d9064cc5ef33bb116b4468a09",
-        "hash": "1173125211",
-        "path": "outstatic/content/posts/organizing-posts-with-tags-and-authors.mdx"
-      },
-      "author": {
-        "name": "Alex Morgan",
-        "picture": "/images/avatar-alex-morgan.svg"
-      },
-      "collection": "posts",
-      "coverImage": "/images/cover-tags.jpg",
-      "description": "How tags and authors are stored, which pages they generate, and a few habits that keep a growing blog easy to browse.",
-      "publishedAt": "2026-10-20T08:15:00.000Z",
-      "seoTitle": "How tags and author pages work in this blog template",
-      "slug": "organizing-posts-with-tags-and-authors",
-      "status": "published",
-      "tags": [
-        {
-          "label": "Writing",
-          "value": "writing"
-        },
-        {
-          "label": "Workflow",
-          "value": "workflow"
-        }
-      ],
-      "title": "Organizing posts with tags and authors"
-    },
-    {
-      "__outstatic": {
         "commit": "a36e07d7f8e4a2d28c24755bf40dd6919e0e061a",
         "hash": "912895042",
         "path": "outstatic/content/posts/welcome-to-your-new-blog.mdx"
@@ -157,36 +161,32 @@
     },
     {
       "__outstatic": {
-        "commit": "1e424abc5f2f3b0dab1141f9f7c699acc290dd00",
-        "hash": "649109204",
-        "path": "outstatic/content/posts/writing-rich-posts-with-mdx-components.mdx"
+        "commit": "b6c902487c68c03e17c3049c693ca4c7bfbd58c2",
+        "hash": "1557379319",
+        "path": "outstatic/content/posts/drafts-stay-hidden.mdx"
       },
       "author": {
         "name": "Sam Rivera",
         "picture": "/images/avatar-sam-rivera.svg"
       },
       "collection": "posts",
-      "coverImage": "/images/cover-mdx.jpg",
-      "description": "Callouts, steps, tabs, figures, pull quotes, link cards and badges: what each component is for and the exact MDX to use it.",
-      "publishedAt": "2026-11-25T16:45:00.000Z",
-      "seoTitle": "MDX components for blog posts: callouts, steps, tabs and more",
-      "slug": "writing-rich-posts-with-mdx-components",
-      "status": "published",
+      "coverImage": "/images/cover-welcome.jpg",
+      "description": "This sample post is a draft. It lives in the repository but never appears on the site, in the RSS feed or in the sitemap.",
+      "publishedAt": "2026-12-03T11:00:00.000Z",
+      "seoTitle": "How drafts are kept off the published site",
+      "slug": "drafts-stay-hidden",
+      "status": "draft",
       "tags": [
         {
-          "label": "MDX",
-          "value": "mdx"
+          "label": "Workflow",
+          "value": "workflow"
         },
         {
-          "label": "Writing",
-          "value": "writing"
-        },
-        {
-          "label": "Astro",
-          "value": "astro"
+          "label": "Outstatic",
+          "value": "outstatic"
         }
       ],
-      "title": "Writing rich posts with MDX components"
+      "title": "Drafts stay hidden"
     }
   ]
 }
