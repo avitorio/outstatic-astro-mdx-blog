@@ -1,0 +1,207 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import AuthorByline from '@/components/AuthorByline.astro';
+import CodeBlockScript from '@/components/CodeBlockScript.astro';
+import Icon from '@/components/Icon.astro';
+import PostCard from '@/components/PostCard.astro';
+import TableOfContents from '@/components/TableOfContents.astro';
+import TagList from '@/components/TagList.astro';
+import { mdxComponents } from '@/components/mdx';
+import { SITE } from '@/config';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  absoluteUrl,
+  authorUrl,
+  coverImage,
+  getAuthor,
+  getPublishedPosts,
+  getRelatedPosts,
+  postUrl,
+  seoTitle,
+  type Post,
+} from '@/lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      // Posts are sorted newest first.
+      newer: posts[index - 1],
+      older: posts[index + 1],
+      related: getRelatedPosts(post, posts),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+  newer?: Post;
+  older?: Post;
+  related: Post[];
+}
+
+const { post, newer, older, related } = Astro.props;
+const { Content, headings } = await render(post);
+const author = getAuthor(post);
+const cover = coverImage(post);
+const canonical = absoluteUrl(postUrl(post), Astro.site);
+const hasToc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3).length > 1;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description || undefined,
+  image: absoluteUrl(cover ?? SITE.defaultOgImage, Astro.site),
+  datePublished: post.data.publishedAt.toISOString(),
+  dateModified: post.data.publishedAt.toISOString(),
+  url: canonical,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  inLanguage: SITE.lang,
+  keywords: post.data.tags.map((tag) => tag.label).join(', ') || undefined,
+  author: {
+    '@type': 'Person',
+    name: author.name,
+    url: absoluteUrl(authorUrl(author), Astro.site),
+    image: absoluteUrl(author.picture, Astro.site),
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: absoluteUrl('/', Astro.site),
+  },
+};
+---
+
+<BaseLayout
+  title={seoTitle(post)}
+  description={post.data.description || undefined}
+  image={cover}
+  imageAlt={post.data.title}
+  type="article"
+  publishedTime={post.data.publishedAt}
+  author={author.name}
+  tags={post.data.tags.map((tag) => tag.label)}
+  jsonLd={jsonLd}
+>
+  <article>
+    <header class="mx-auto max-w-3xl px-4 pt-12 text-center sm:px-6 sm:pt-16">
+      <TagList tags={post.data.tags} class="justify-center" />
+      <h1 class="mt-5 font-serif text-4xl leading-[1.1] font-semibold tracking-tight text-balance text-fg sm:text-5xl">
+        {post.data.title}
+      </h1>
+      {
+        post.data.description && (
+          <p class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted sm:text-xl">
+            {post.data.description}
+          </p>
+        )
+      }
+      <div class="mt-7 flex justify-center">
+        <AuthorByline post={post} size="md" />
+      </div>
+    </header>
+
+    {
+      cover && (
+        <div class="mx-auto mt-10 max-w-5xl px-4 sm:px-6">
+          <img
+            src={cover}
+            alt=""
+            width="1200"
+            height="630"
+            class="aspect-[1200/630] w-full rounded-2xl border border-border bg-surface object-cover"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      )
+    }
+
+    <div class="mx-auto mt-12 grid max-w-6xl gap-10 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_14rem] lg:gap-14">
+      {
+        hasToc && (
+          <aside class="lg:order-last">
+            <div class="lg:sticky lg:top-24">
+              <details class="rounded-xl border border-border p-4 lg:hidden">
+                <summary class="cursor-pointer text-sm font-medium text-fg-soft">Table of contents</summary>
+                <div class="mt-4">
+                  <TableOfContents headings={headings} showHeading={false} />
+                </div>
+              </details>
+              <div class="hidden lg:block">
+                <TableOfContents headings={headings} />
+              </div>
+            </div>
+          </aside>
+        )
+      }
+
+      <div class="mx-auto w-full max-w-2xl min-w-0">
+        <div class="prose prose-lg max-w-none">
+          <Content components={mdxComponents} />
+        </div>
+
+        <footer class="mt-14 space-y-10 border-t border-border pt-8">
+          <TagList tags={post.data.tags} size="md" />
+
+          <div class="flex items-start gap-4 rounded-2xl bg-surface p-5">
+            <img src={author.picture} alt="" width="56" height="56" class="size-14 rounded-full ring-1 ring-border" loading="lazy" />
+            <div>
+              <p class="text-sm text-muted">Written by</p>
+              <a href={authorUrl(author)} class="font-serif text-lg font-semibold text-fg hover:text-accent">{author.name}</a>
+              {author.bio && <p class="mt-1 text-sm text-muted">{author.bio}</p>}
+            </div>
+          </div>
+
+          {
+            (newer || older) && (
+              <nav aria-label="More posts" class="grid gap-4 sm:grid-cols-2">
+                {older ? (
+                  <a href={postUrl(older)} rel="prev" class="group rounded-xl border border-border p-4 transition-colors hover:border-accent">
+                    <span class="flex items-center gap-1.5 text-xs text-muted">
+                      <Icon name="arrow-left" size={14} /> Previous post
+                    </span>
+                    <span class="mt-1 block font-medium text-fg group-hover:text-accent">{older.data.title}</span>
+                  </a>
+                ) : (
+                  <span class="hidden sm:block" />
+                )}
+                {newer && (
+                  <a href={postUrl(newer)} rel="next" class="group rounded-xl border border-border p-4 text-right transition-colors hover:border-accent">
+                    <span class="flex items-center justify-end gap-1.5 text-xs text-muted">
+                      Next post <Icon name="arrow-right" size={14} />
+                    </span>
+                    <span class="mt-1 block font-medium text-fg group-hover:text-accent">{newer.data.title}</span>
+                  </a>
+                )}
+              </nav>
+            )
+          }
+        </footer>
+      </div>
+    </div>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section aria-labelledby="related-heading" class="mx-auto mt-20 max-w-6xl px-4 sm:px-6">
+        <h2 id="related-heading" class="mb-6 font-serif text-2xl font-semibold tracking-tight text-fg">
+          Related posts
+        </h2>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((relatedPost) => (
+            <li class="flex">
+              <PostCard post={relatedPost} headingLevel={3} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <CodeBlockScript />
+</BaseLayout>

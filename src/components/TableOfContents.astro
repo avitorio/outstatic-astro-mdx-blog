@@ -1,0 +1,62 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  /** Hide the "On this page" heading, e.g. when a <summary> already labels the list. */
+  showHeading?: boolean;
+}
+
+const { headings, showHeading = true } = Astro.props;
+// Only h2 and h3 are listed; deeper levels make the list noisy.
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+---
+
+{
+  items.length > 1 && (
+    <nav aria-label="Table of contents" class="text-sm" data-toc>
+      {showHeading && (
+        <p class="mb-3 text-xs font-semibold tracking-wider text-muted uppercase" aria-hidden="true">
+          On this page
+        </p>
+      )}
+      <ol class="space-y-2 border-l border-border">
+        {items.map((heading) => (
+          <li class:list={[heading.depth === 3 && 'pl-3']}>
+            <a
+              href={`#${heading.slug}`}
+              class="-ml-px block border-l-2 border-transparent pl-3 text-muted transition-colors hover:text-fg aria-[current=true]:border-accent aria-[current=true]:text-fg"
+            >
+              {heading.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<script>
+  // Highlight the section that is currently being read.
+  for (const toc of document.querySelectorAll<HTMLElement>('[data-toc]')) {
+    const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+    const targets = links
+      .map((link) => document.getElementById(decodeURIComponent(link.hash.slice(1))))
+      .filter((target): target is HTMLElement => target !== null);
+
+    const update = () => {
+      let active = targets[0];
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top < 120) active = target;
+      }
+      for (const link of links) {
+        link.setAttribute('aria-current', String(link.hash === `#${active?.id}`));
+      }
+    };
+
+    if (targets.length) {
+      update();
+      addEventListener('scroll', update, { passive: true });
+    }
+  }
+</script>

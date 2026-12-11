@@ -1,0 +1,39 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import PageHeader from '@/components/PageHeader.astro';
+import Pagination from '@/components/Pagination.astro';
+import PostGrid from '@/components/PostGrid.astro';
+import { SITE } from '@/config';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedPosts, type Post } from '@/lib/posts';
+
+// /blog/ is page 1, then /blog/2/, /blog/3/, …
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = await getPublishedPosts();
+  return paginate(posts, { pageSize: SITE.postsPerPage });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+}
+
+const { page } = Astro.props;
+const title = page.currentPage === 1 ? 'Blog' : `Blog – page ${page.currentPage}`;
+---
+
+<BaseLayout title={title} description={`All posts on ${SITE.name}, newest first.`}>
+  <PageHeader
+    eyebrow="Blog"
+    title="All posts"
+    description={`${page.total} ${page.total === 1 ? 'post' : 'posts'} on writing, publishing and building this blog.`}
+  />
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <PostGrid posts={page.data} eagerFirst />
+    <Pagination
+      currentPage={page.currentPage}
+      lastPage={page.lastPage}
+      prevUrl={page.url.prev}
+      nextUrl={page.url.next}
+    />
+  </div>
+</BaseLayout>

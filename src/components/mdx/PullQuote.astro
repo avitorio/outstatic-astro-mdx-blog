@@ -1,0 +1,19 @@
+---
+/**
+ * A large, emphasized quote.
+ *
+ * <PullQuote cite="Optional source">The quote.</PullQuote>
+ */
+interface Props {
+  cite?: string;
+}
+
+const { cite } = Astro.props;
+---
+
+<figure class="pullquote not-prose">
+  <blockquote>
+    <slot />
+  </blockquote>
+  {cite && <figcaption>— {cite}</figcaption>}
+</figure>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b3437"/>
+      <stop offset="0.6" stop-color="#0e5b58"/>
+      <stop offset="1" stop-color="#198573"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#6ff0c8" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#6ff0c8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M60 0H0V60" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%">
+      <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#021b1c" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <circle cx="930" cy="250" r="380" fill="url(#glow)"/>
+
+  <!-- branches -->
+  <g fill="none" stroke-width="6" stroke-linecap="round">
+    <path d="M-10 360H1210" stroke="#c7f7e7" stroke-opacity="0.9"/>
+    <path d="M330 360C390 360 390 230 460 230H760C830 230 830 360 890 360" stroke="#ffd58a"/>
+    <path d="M560 360C610 360 610 480 670 480H900" stroke="#9fd8ff"/>
+  </g>
+  <!-- commits -->
+  <g stroke-width="5" fill="#0e5b58">
+    <circle cx="150" cy="360" r="15" stroke="#c7f7e7"/>
+    <circle cx="330" cy="360" r="15" stroke="#c7f7e7"/>
+    <circle cx="560" cy="360" r="15" stroke="#c7f7e7"/>
+    <circle cx="890" cy="360" r="15" stroke="#c7f7e7"/>
+    <circle cx="500" cy="230" r="15" stroke="#ffd58a"/>
+    <circle cx="630" cy="230" r="15" stroke="#ffd58a"/>
+    <circle cx="760" cy="230" r="15" stroke="#ffd58a"/>
+    <circle cx="720" cy="480" r="15" stroke="#9fd8ff"/>
+    <circle cx="860" cy="480" r="15" stroke="#9fd8ff"/>
+  </g>
+  <circle cx="1060" cy="360" r="38" fill="#6ff0c8" opacity="0.25"/>
+  <circle cx="1060" cy="360" r="22" fill="#ffffff"/>
+
+  <!-- a document card -->
+  <g transform="rotate(-6 200 170)" filter="url(#shadow)">
+    <rect x="110" y="70" width="180" height="220" rx="18" fill="#ffffff"/>
+    <rect x="138" y="104" width="96" height="14" rx="7" fill="#0e5b58"/>
+    <rect x="138" y="136" width="124" height="9" rx="4.5" fill="#cfe9e3"/>
+    <rect x="138" y="156" width="110" height="9" rx="4.5" fill="#cfe9e3"/>
+    <rect x="138" y="176" width="118" height="9" rx="4.5" fill="#cfe9e3"/>
+    <rect x="138" y="206" width="124" height="54" rx="10" fill="#e8f7f2"/>
+    <rect x="152" y="222" width="70" height="8" rx="4" fill="#3bb594"/>
+    <rect x="152" y="238" width="96" height="8" rx="4" fill="#9ed6c6"/>
+  </g>
+</svg>

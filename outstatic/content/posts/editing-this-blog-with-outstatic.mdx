@@ -1,0 +1,118 @@
+---
+title: "Editing this blog with Outstatic"
+seoTitle: "How to edit an Astro blog with Outstatic"
+status: "published"
+description: "Connect this repository to the Outstatic dashboard, see which files it reads, and keep your local copy in sync with what you publish."
+coverImage: "/images/cover-outstatic.jpg"
+publishedAt: "2026-10-02T14:30:00.000Z"
+tags:
+  - label: "Outstatic"
+    value: "outstatic"
+  - label: "Workflow"
+    value: "workflow"
+  - label: "Getting Started"
+    value: "getting-started"
+author:
+  name: "Alex Morgan"
+  picture: "/images/avatar-alex-morgan.svg"
+slug: "editing-this-blog-with-outstatic"
+---
+
+Outstatic is a Git-based CMS. Your posts are Markdown and MDX files saved in your GitHub repository, with no database in between. The hosted dashboard at [outstatic.com](https://outstatic.com) edits Markdown and MDX in any GitHub repository, and this blog, an Astro site, is one of them.
+
+This post covers how to connect the repository, which files the dashboard works with, and how an edit gets from the dashboard to your live site.
+
+## Connecting the repository
+
+Once your copy of this template is on GitHub, connecting it takes a few steps:
+
+<Steps>
+<Step title="Sign in">
+
+Sign in at [outstatic.com](https://outstatic.com) and select a workspace.
+
+</Step>
+<Step title="Create a project">
+
+Click **New Project** and choose **Connect a repository**.
+
+</Step>
+<Step title="Pick the repository">
+
+Select the GitHub account and the repository that holds your blog. The project starts out on the repository's default branch.
+
+</Step>
+<Step title="Set a monorepo folder, if you need one">
+
+This step is optional. It's only needed when the blog lives in a subfolder of a larger repository.
+
+</Step>
+<Step title="Create and open the project">
+
+Create the project, then open it to manage your content.
+
+</Step>
+</Steps>
+
+See the [Outstatic documentation](https://outstatic.com/docs) for more about projects.
+
+## What the dashboard works with
+
+The dashboard doesn't need to know that this is an Astro site. Everything it uses is in the `outstatic/` folder:
+
+- `outstatic/content/collections.json` lists the collections. This template has one, **Posts**, stored in `outstatic/content/posts`.
+- `outstatic/content/posts/schema.json` defines the custom fields for posts: a description, an SEO title, tags and a cover image. Each field's id, such as `seoTitle` or `coverImage`, becomes a key in the post's frontmatter.
+- `outstatic/config.json` holds the media settings. Images go to `public/images` in the repository and are referenced as `/images/...` on the site.
+- `outstatic/content/metadata.json` is an index of every document and its frontmatter, kept up to date by Outstatic. The Astro site doesn't read it.
+
+## What a saved post looks like
+
+Posts are saved as `.mdx` files in `outstatic/content/posts`. The frontmatter of this post looks like this:
+
+```yaml title="outstatic/content/posts/editing-this-blog-with-outstatic.mdx"
+---
+title: "Editing this blog with Outstatic"
+seoTitle: "How to edit an Astro blog with Outstatic"
+status: "published"
+description: "Connect this repository to the Outstatic dashboard, …"
+coverImage: "/images/cover-outstatic.jpg"
+publishedAt: "2026-10-02T14:30:00.000Z"
+tags:
+  - label: "Outstatic"
+    value: "outstatic"
+author:
+  name: "Alex Morgan"
+  picture: "/images/avatar-alex-morgan.svg"
+slug: "editing-this-blog-with-outstatic"
+---
+```
+
+The schema in `src/content.config.ts` mirrors these fields, so whatever the dashboard saves is validated when the site builds. Two fields decide what gets published:
+
+- **`status`** is either `published` or `draft`. Drafts stay in the repository but are left out of every page, the RSS feed and the sitemap, so you can save unfinished work without publishing it.
+- **`slug`** becomes the URL. This post is served at `/blog/editing-this-blog-with-outstatic/`.
+
+<Callout type="warning" title="Changing a slug changes the URL">
+Once a post is published and shared, a new slug breaks every existing link to it. Choose slugs you can keep, or set up a redirect with your host.
+</Callout>
+
+## Components in the editor
+
+Posts in this template are MDX, so they can use components such as callouts and steps, like the ones in this post. Outstatic's [MDX block](https://outstatic.com/docs/editing-modeling/mdx-block) keeps raw `import` lines and JSX exactly as you write them, so the components in a post are preserved when you edit it in the dashboard. The components themselves are described in [Writing rich posts with MDX components](/blog/writing-rich-posts-with-mdx-components/).
+
+## From the dashboard to your site
+
+When you save in Outstatic, the change is committed to your GitHub repository. What happens next depends on where the site runs:
+
+- **Your host.** If your hosting provider builds the site from the repository, the new commit starts a fresh build, and the change goes live when it finishes.
+- **Your computer.** Run `git pull` before you start working, so your local copy includes everything you edited in the dashboard.
+
+You can also edit posts in a code editor. Commit and push those changes like any other: the dashboard reads the repository on GitHub, so it sees your edits once they're pushed.
+
+<Callout type="info" title="Keeping metadata.json current">
+Edits made outside the dashboard aren't reflected in `metadata.json` until it's rebuilt. Use **Rebuild metadata** in the dashboard, or run `npm run metadata` in this project, which regenerates the file in the same format.
+</Callout>
+
+## Hosting the dashboard yourself
+
+The hosted dashboard is the quickest way to start, and nothing in this repository depends on it. If you'd rather run the dashboard yourself, the [Other frameworks](https://outstatic.com/docs/using-outstatic-for-markdown-content) page in the docs explains how.

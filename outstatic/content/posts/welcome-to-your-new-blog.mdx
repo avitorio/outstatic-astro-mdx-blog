@@ -1,0 +1,83 @@
+---
+title: "Welcome to your new blog"
+seoTitle: "Welcome to your new Astro and Outstatic blog"
+status: "published"
+description: "A quick tour of this starter: where posts live, how a Markdown file becomes a page, and the first five things to change."
+coverImage: "/images/cover-welcome.jpg"
+publishedAt: "2026-09-15T09:00:00.000Z"
+tags:
+  - label: "Getting Started"
+    value: "getting-started"
+  - label: "Outstatic"
+    value: "outstatic"
+  - label: "Astro"
+    value: "astro"
+author:
+  name: "Alex Morgan"
+  picture: "/images/avatar-alex-morgan.svg"
+slug: "welcome-to-your-new-blog"
+---
+
+This blog is a starter template for writing with [Outstatic](https://outstatic.com) and publishing with [Astro](https://astro.build). Posts are MDX files in this repository, the site builds to static HTML, and everything you see, from the cards on the home page to the RSS feed, is generated from those files.
+
+This post is a short tour. Read it once, change a few settings, and delete the sample posts when you're ready to write your own.
+
+## Where everything lives
+
+The repository has two halves: the content, which Outstatic edits, and the site, which Astro builds.
+
+```text title="Project structure"
+outstatic/
+  config.json            media settings for the dashboard
+  content/
+    collections.json     the list of collections (just "Posts" here)
+    metadata.json        an index of every post, maintained by Outstatic
+    posts/
+      schema.json        custom fields: description, SEO title, tags, cover image
+      welcome-to-your-new-blog.mdx
+public/
+  images/                cover images and uploads, served at /images/...
+src/
+  config.ts              site name, description, navigation, social links
+  content.config.ts      the posts collection and its frontmatter schema
+  components/mdx/        components you can use inside posts
+  pages/                 home, blog, tags, authors, about, RSS and 404
+```
+
+The `outstatic/` folder is the part the Outstatic dashboard reads and writes. The `src/` folder is a regular Astro project. Nothing in it depends on the dashboard, so you can restyle or restructure it freely.
+
+## How a post becomes a page
+
+Every post is a file in `outstatic/content/posts`. The top of the file is frontmatter, a small block of YAML with the title, status, date, tags, author and slug. Below it is the body, written in Markdown or MDX.
+
+When the site builds, Astro's content loader reads every `.md` and `.mdx` file in that folder and checks its frontmatter against the schema in `src/content.config.ts`. If a required field is missing or has the wrong type, the build stops with an error that points at the post, so a typo can't quietly reach production.
+
+A few rules follow from that setup:
+
+- **The URL comes from the `slug` field.** A post with `slug: "hello-world"` is published at `/blog/hello-world/`. Renaming the file doesn't change the URL as long as the slug stays the same.
+- **Only published posts are built.** Posts with `status: "draft"` are filtered out in one place, `getPublishedPosts()` in `src/lib/posts.ts`, so they never appear on a page, in the RSS feed or in the sitemap.
+- **Newest first.** The `publishedAt` date controls ordering everywhere. On the home page, the newest post becomes the large featured card.
+
+## The first five things to change
+
+1. **Your site details.** Open `src/config.ts` and replace the name, tagline, description and default author. The navigation and social links are in the same file.
+2. **Your URL.** Set the `SITE_URL` environment variable to your domain, either in a local `.env` file (copy `.env.example`) or in your hosting provider's settings. Canonical links, social cards, the sitemap and the feed all depend on it.
+3. **The about page.** It lives in `src/pages/about.astro` and is plain HTML inside an Astro component.
+4. **The default social image.** `public/images/og-default.png` is used when a page has no cover image. Replace it with a 1200×630 image of your own.
+5. **The sample posts.** Once you've read them, delete the `.mdx` files in `outstatic/content/posts` (keep `schema.json`) and the `cover-*` images in `public/images`.
+
+## Writing your first post
+
+There are two ways to write, and they mix well.
+
+With Outstatic, you write in the browser and your changes are saved to the repository for you. [Editing this blog with Outstatic](/blog/editing-this-blog-with-outstatic/) walks through connecting the repository and what the dashboard expects to find in it.
+
+You can also write in your code editor. Copy an existing `.mdx` file, change the frontmatter, and run `npm run dev` to preview it at `http://localhost:4321`. Keep string values in double quotes, as Outstatic does, and make sure the slug is unique.
+
+Whichever you choose, the other sample posts are worth a skim before you delete them:
+
+- [Writing rich posts with MDX components](/blog/writing-rich-posts-with-mdx-components/) shows the callouts, steps, tabs and other components that come with the template.
+- [Organizing posts with tags and authors](/blog/organizing-posts-with-tags-and-authors/) explains how tag and author pages are generated.
+- [A practical guide to blog SEO in Astro](/blog/a-practical-guide-to-blog-seo-in-astro/) covers the metadata every page already includes.
+
+Happy writing.

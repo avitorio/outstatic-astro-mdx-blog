@@ -1,0 +1,42 @@
+---
+import Icon from '@/components/Icon.astro';
+import { NAV_LINKS, SITE, SOCIAL_LINKS } from '@/config';
+
+const year = new Date().getFullYear();
+const linkClass = 'transition-colors hover:text-fg';
+---
+
+<footer class="mt-24 border-t border-border/70">
+  <div class="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-10 text-sm text-muted sm:px-6 md:flex-row md:items-start md:justify-between">
+    <div class="max-w-sm space-y-2">
+      <p class="font-serif text-base font-semibold text-fg">{SITE.name}</p>
+      <p>{SITE.description}</p>
+    </div>
+
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-6 gap-y-2">
+      {NAV_LINKS.map(({ href, label }) => <a href={href} class={linkClass}>{label}</a>)}
+      <a href="/rss.xml" class={`${linkClass} inline-flex items-center gap-1.5`}>
+        <Icon name="rss" size={16} /> RSS
+      </a>
+      {
+        SOCIAL_LINKS.map(({ href, label, icon }) => (
+          <a href={href} class={`${linkClass} inline-flex items-center gap-1.5`} rel="me noopener">
+            <Icon name={icon} size={16} /> {label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+
+  <div class="border-t border-border/70">
+    <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+      <p>&copy; {year} {SITE.name}. All rights reserved.</p>
+      <p>
+        Built with{' '}
+        <a href="https://outstatic.com" class="font-medium text-fg-soft underline-offset-4 hover:text-accent hover:underline">Outstatic</a>{' '}
+        and{' '}
+        <a href="https://astro.build" class="font-medium text-fg-soft underline-offset-4 hover:text-accent hover:underline">Astro</a>.
+      </p>
+    </div>
+  </div>
+</footer>

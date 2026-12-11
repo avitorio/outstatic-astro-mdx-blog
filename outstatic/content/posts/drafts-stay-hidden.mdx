@@ -1,0 +1,31 @@
+---
+title: "Drafts stay hidden"
+seoTitle: "How drafts are kept off the published site"
+status: "draft"
+description: "This sample post is a draft. It lives in the repository but never appears on the site, in the RSS feed or in the sitemap."
+coverImage: "/images/cover-welcome.jpg"
+publishedAt: "2026-12-03T11:00:00.000Z"
+tags:
+  - label: "Workflow"
+    value: "workflow"
+  - label: "Outstatic"
+    value: "outstatic"
+author:
+  name: "Sam Rivera"
+  picture: "/images/avatar-sam-rivera.svg"
+slug: "drafts-stay-hidden"
+---
+
+If you can read this on the live site, something is wrong: this post has `status: "draft"`, and drafts are never published.
+
+## How drafts are filtered
+
+Every page, the RSS feed and the sitemap get their posts from one function, `getPublishedPosts()` in `src/lib/posts.ts`. It asks Astro's content collection only for posts whose `status` is `published`, so drafts are dropped before any page is built. And because Astro never generates a page for a draft, there is nothing for the sitemap to list.
+
+The file itself stays in the repository, so you can keep working on it in Outstatic or in your code editor for as long as you like.
+
+## Publishing a draft
+
+Set the status to `published`, either in Outstatic or by editing the frontmatter, and the post appears on the next build. Check the `publishedAt` date at the same time: it decides where the post shows up in the list.
+
+Once you've seen how drafts work, you can delete this file.

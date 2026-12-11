@@ -1,0 +1,25 @@
+---
+/**
+ * A highlighted note.
+ *
+ * <Callout type="tip" title="Optional title">Markdown content</Callout>
+ */
+import Icon from '@/components/Icon.astro';
+
+const TITLES = { info: 'Note', tip: 'Tip', warning: 'Warning', danger: 'Danger' } as const;
+
+interface Props {
+  type?: keyof typeof TITLES;
+  title?: string;
+}
+
+const { type = 'info', title = TITLES[type] } = Astro.props;
+---
+
+<aside class={`callout callout--${type}`} aria-label={title}>
+  <Icon name={type} class="callout__icon" />
+  <div class="callout__body">
+    <p class="callout__title">{title}</p>
+    <slot />
+  </div>
+</aside>

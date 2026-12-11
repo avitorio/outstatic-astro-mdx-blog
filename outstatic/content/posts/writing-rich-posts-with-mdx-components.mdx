@@ -1,0 +1,231 @@
+---
+title: "Writing rich posts with MDX components"
+seoTitle: "MDX components for blog posts: callouts, steps, tabs and more"
+status: "published"
+description: "Callouts, steps, tabs, figures, pull quotes, link cards and badges: what each component is for and the exact MDX to use it."
+coverImage: "/images/cover-mdx.jpg"
+publishedAt: "2026-11-25T16:45:00.000Z"
+tags:
+  - label: "MDX"
+    value: "mdx"
+  - label: "Writing"
+    value: "writing"
+  - label: "Astro"
+    value: "astro"
+author:
+  name: "Sam Rivera"
+  picture: "/images/avatar-sam-rivera.svg"
+slug: "writing-rich-posts-with-mdx-components"
+---
+
+import { Badge, Callout, Figure, LinkCard, PullQuote, Step, Steps, Tab, Tabs } from '@/components/mdx';
+
+Markdown covers most of what a post needs: headings, lists, links, images and code. Sometimes you want a little more structure, like a warning that stands out or a procedure split into steps. MDX lets you drop components into a Markdown file for exactly that.
+
+This template ships with a small set of components in `src/components/mdx`. They are plain Astro components with, at most, a few lines of JavaScript, so they add almost nothing to the page. This post uses every one of them.
+
+## Importing components
+
+Every post can use the components without importing them, because the post page passes them to the renderer. You can still import them at the top of a post, which is what this file does:
+
+```mdx title="writing-rich-posts-with-mdx-components.mdx"
+import { Callout, Steps, Step } from '@/components/mdx';
+```
+
+An explicit import makes a post self-describing: anyone reading the file can see where each component comes from. In Outstatic, the MDX block keeps raw `import` lines and JSX exactly as you write them, so both styles survive editing in the dashboard.
+
+## Callouts
+
+A callout is for information the reader shouldn't miss. There are four types: `info`, `tip`, `warning` and `danger`.
+
+<Callout type="tip" title="Keep them rare">
+A callout draws the eye because it looks different from the text around it. One or two per post keeps that effect. Ten turns them into noise.
+</Callout>
+
+<Callout type="warning">
+Callouts accept Markdown, including **bold text**, `inline code` and [links](/blog/).
+</Callout>
+
+```mdx
+<Callout type="tip" title="Keep them rare">
+A callout draws the eye because it looks different from the text around it.
+</Callout>
+```
+
+The `title` is optional. Without it, the callout is labeled with its type.
+
+## Steps
+
+Steps turn a procedure into a numbered sequence, with a title for each step. The body of a step is regular Markdown, so it can hold paragraphs, lists or code.
+
+<Steps>
+<Step title="Install dependencies">
+
+Run `npm install` in the project folder. You only need to do this again when dependencies change.
+
+</Step>
+<Step title="Start the dev server">
+
+Run `npm run dev` and open the local URL it prints. Pages update as you edit.
+
+</Step>
+<Step title="Build for production">
+
+Run `npm run build`. The finished site is written to the `dist/` folder.
+
+</Step>
+</Steps>
+
+```mdx
+<Steps>
+<Step title="Install dependencies">
+
+Run `npm install` in the project folder.
+
+</Step>
+<Step title="Start the dev server">
+
+Run `npm run dev` and open the local URL it prints.
+
+</Step>
+</Steps>
+```
+
+Leave a blank line after each opening `<Step>` tag and before each closing one. That tells MDX to read the content as Markdown instead of inline text.
+
+## Tabs
+
+Tabs show alternatives side by side, so readers can pick the one that applies to them. Here they show the same field, tags, in the three places it is defined:
+
+<Tabs label="Where tags are defined">
+<Tab label="Post frontmatter">
+
+```yaml title="outstatic/content/posts/my-post.mdx"
+tags:
+  - label: "Astro"
+    value: "astro"
+```
+
+</Tab>
+<Tab label="schema.json">
+
+```json title="outstatic/content/posts/schema.json"
+"tags": {
+  "title": "Tags",
+  "fieldType": "Tags",
+  "dataType": "array",
+  "values": [{ "value": "astro", "label": "Astro" }]
+}
+```
+
+</Tab>
+<Tab label="content.config.ts">
+
+```ts title="src/content.config.ts"
+tags: z.array(z.object({ label: z.string(), value: z.string() })).default([]),
+```
+
+</Tab>
+</Tabs>
+
+The tabs work with a keyboard: use the arrow keys to move between them. With JavaScript turned off, every panel is shown in order under its label, so nothing is lost.
+
+````mdx
+<Tabs label="Where tags are defined">
+<Tab label="Post frontmatter">
+
+```yaml
+tags:
+  - label: "Astro"
+    value: "astro"
+```
+
+</Tab>
+<Tab label="schema.json">
+
+…
+
+</Tab>
+</Tabs>
+````
+
+## Figures
+
+`Figure` shows an image with a caption. Describe the image in `alt` for readers who can't see it. The caption is for everyone.
+
+<Figure
+  src="/images/cover-tags.jpg"
+  alt="Colorful tag-shaped labels scattered next to two round author avatars"
+  caption="Images live in public/images and are served from /images/."
+  width={1200}
+  height={630}
+/>
+
+```mdx
+<Figure
+  src="/images/cover-tags.jpg"
+  alt="Colorful tag-shaped labels scattered next to two round author avatars"
+  caption="Images live in public/images and are served from /images/."
+/>
+```
+
+The media settings in `outstatic/config.json` point Outstatic at the same folder, `public/images`, so uploaded images get paths that start with `/images/` too.
+
+## Pull quotes
+
+A pull quote lifts one sentence out of the text and gives it room.
+
+<PullQuote cite="A rule of thumb for editing">
+If a sentence is worth quoting twice, it is probably the point of the whole post.
+</PullQuote>
+
+```mdx
+<PullQuote cite="A rule of thumb for editing">
+If a sentence is worth quoting twice, it is probably the point of the whole post.
+</PullQuote>
+```
+
+## Link cards
+
+A link card gives an important link more weight than inline text. External links show their domain, internal links show an arrow.
+
+<LinkCard href="https://outstatic.com/docs" title="Outstatic documentation" description="Setting up projects, collections, custom fields and the editor." />
+
+<LinkCard href="/tags/" title="Browse posts by tag" description="Every topic on this blog, with a post count for each." />
+
+```mdx
+<LinkCard href="https://outstatic.com/docs" title="Outstatic documentation" description="Optional description" />
+```
+
+## Badges
+
+Badges are small inline labels, such as <Badge variant="accent">New</Badge> or <Badge variant="warning">Beta</Badge>. The variants are `neutral`, `accent`, `success`, `warning` and `danger`.
+
+```mdx
+Shipping today: <Badge variant="success">Stable</Badge>
+```
+
+## Code blocks
+
+Fenced code is highlighted when the site builds, in colors that follow the light or dark theme. Every block gets a copy button, and a `title` after the language adds a file name to the header:
+
+```ts title="src/config.ts"
+export const SITE = {
+  name: 'Margin Notes',
+  tagline: 'Ideas worth writing down.',
+  postsPerPage: 9,
+  // …
+};
+```
+
+````md
+```ts title="src/config.ts"
+export const SITE = { name: 'Margin Notes' };
+```
+````
+
+Without a title, the header shows the language instead.
+
+## Adding your own
+
+Each component is a single `.astro` file in `src/components/mdx`. To add one, create the file, then add it to the exports and to `mdxComponents` in `src/components/mdx/index.ts`. It then works in every post, with or without an import. Keep new components small, accessible and useful without JavaScript, like the tabs above.

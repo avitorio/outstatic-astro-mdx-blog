@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff4ea"/>
+      <stop offset="0.55" stop-color="#ffdccb"/>
+      <stop offset="1" stop-color="#f7c3d3"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-40%" width="140%" height="200%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#7a2e3a" flood-opacity="0.18"/>
+    </filter>
+    <clipPath id="a1"><circle cx="930" cy="430" r="70"/></clipPath>
+    <clipPath id="a2"><circle cx="1030" cy="430" r="70"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- tags -->
+  <g filter="url(#shadow)">
+    <g transform="rotate(-12 330 190)">
+      <rect x="160" y="150" width="340" height="80" rx="40" fill="#ff7a59"/>
+      <circle cx="205" cy="190" r="12" fill="#fff4ea"/>
+      <rect x="240" y="182" width="190" height="16" rx="8" fill="#ffffff" opacity="0.85"/>
+    </g>
+    <g transform="rotate(8 470 330)">
+      <rect x="300" y="290" width="340" height="80" rx="40" fill="#5b5bf0"/>
+      <circle cx="345" cy="330" r="12" fill="#fff4ea"/>
+      <rect x="380" y="322" width="170" height="16" rx="8" fill="#ffffff" opacity="0.85"/>
+    </g>
+    <g transform="rotate(-4 260 450)">
+      <rect x="110" y="410" width="300" height="80" rx="40" fill="#14a38b"/>
+      <circle cx="155" cy="450" r="12" fill="#fff4ea"/>
+      <rect x="190" y="442" width="150" height="16" rx="8" fill="#ffffff" opacity="0.85"/>
+    </g>
+    <g transform="rotate(14 640 120)">
+      <rect x="520" y="85" width="250" height="70" rx="35" fill="#8b4fe6"/>
+      <circle cx="560" cy="120" r="10" fill="#fff4ea"/>
+      <rect x="590" y="113" width="120" height="14" rx="7" fill="#ffffff" opacity="0.85"/>
+    </g>
+    <g transform="rotate(-10 600 500)">
+      <rect x="480" y="465" width="250" height="70" rx="35" fill="#f2a93b"/>
+      <circle cx="520" cy="500" r="10" fill="#fff4ea"/>
+      <rect x="550" y="493" width="130" height="14" rx="7" fill="#ffffff" opacity="0.85"/>
+    </g>
+  </g>
+
+  <!-- authors -->
+  <g filter="url(#shadow)">
+    <circle cx="930" cy="430" r="78" fill="#ffffff"/>
+    <circle cx="1030" cy="430" r="78" fill="#ffffff"/>
+  </g>
+  <g clip-path="url(#a1)">
+    <rect x="860" y="360" width="140" height="140" fill="#c9cbff"/>
+    <circle cx="930" cy="410" r="26" fill="#3b36a8"/>
+    <path d="M876 500c4-34 26-52 54-52s50 18 54 52" fill="#3b36a8"/>
+  </g>
+  <g clip-path="url(#a2)">
+    <rect x="960" y="360" width="140" height="140" fill="#a7efdf"/>
+    <circle cx="1030" cy="410" r="26" fill="#0f6157"/>
+    <path d="M976 500c4-34 26-52 54-52s50 18 54 52" fill="#0f6157"/>
+  </g>
+  <rect x="880" y="534" width="200" height="16" rx="8" fill="#7a2e3a" opacity="0.2"/>
+  <rect x="910" y="562" width="140" height="12" rx="6" fill="#7a2e3a" opacity="0.13"/>
+</svg>

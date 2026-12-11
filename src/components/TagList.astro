@@ -1,0 +1,33 @@
+---
+import { tagUrl } from '@/lib/posts';
+
+interface Props {
+  tags: { label: string; value: string; count?: number }[];
+  size?: 'sm' | 'md';
+  class?: string;
+}
+
+const { tags, size = 'sm', class: className } = Astro.props;
+const sizeClass = size === 'md' ? 'px-3.5 py-1.5 text-sm' : 'px-2.5 py-0.5 text-xs';
+---
+
+{
+  tags.length > 0 && (
+    <ul class:list={['relative z-10 flex flex-wrap gap-2', className]} aria-label="Tags">
+      {tags.map((tag) => (
+        <li>
+          <a
+            href={tagUrl(tag)}
+            class:list={[
+              'inline-flex items-center gap-1.5 rounded-full border border-border bg-surface font-medium text-fg-soft transition-colors hover:border-accent hover:text-accent',
+              sizeClass,
+            ]}
+          >
+            {tag.label}
+            {tag.count !== undefined && <span class="text-muted">{tag.count}</span>}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

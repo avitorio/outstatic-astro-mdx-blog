@@ -1,0 +1,109 @@
+---
+title: "Organizing posts with tags and authors"
+seoTitle: "How tags and author pages work in this blog template"
+status: "published"
+description: "How tags and authors are stored, which pages they generate, and a few habits that keep a growing blog easy to browse."
+coverImage: "/images/cover-tags.jpg"
+publishedAt: "2026-10-20T08:15:00.000Z"
+tags:
+  - label: "Writing"
+    value: "writing"
+  - label: "Workflow"
+    value: "workflow"
+author:
+  name: "Alex Morgan"
+  picture: "/images/avatar-alex-morgan.svg"
+slug: "organizing-posts-with-tags-and-authors"
+---
+
+A handful of posts fit in one list. Once you have a few dozen, readers need other ways in: by topic, by author, or by following one post to the next. This template gives you all three, driven by two frontmatter fields.
+
+## Tags
+
+Tags are defined once for the collection, then chosen for each post.
+
+The list of available tags lives in `outstatic/content/posts/schema.json`, in the `values` of the `tags` field. Each tag has a `value`, which is used in URLs, and a `label`, which readers see:
+
+```json title="outstatic/content/posts/schema.json"
+"tags": {
+  "title": "Tags",
+  "description": "",
+  "required": false,
+  "fieldType": "Tags",
+  "dataType": "array",
+  "values": [
+    { "value": "getting-started", "label": "Getting Started" },
+    { "value": "outstatic", "label": "Outstatic" },
+    { "value": "writing", "label": "Writing" }
+  ]
+}
+```
+
+A post stores its tags as a list of the same label and value pairs:
+
+```yaml title="Post frontmatter"
+tags:
+  - label: "Writing"
+    value: "writing"
+  - label: "Workflow"
+    value: "workflow"
+```
+
+You can manage tags from the Outstatic dashboard or edit `schema.json` by hand. If you edit it by hand, keep values lowercase, with hyphens instead of spaces, because they end up in URLs.
+
+### The pages tags create
+
+From those two lists, the site builds:
+
+- **A page for each tag** at `/tags/your-tag/`, listing every published post with that tag.
+- **A tag index** at `/tags/`, with a post count for each tag.
+- **Tag links** on every post card and post page, plus a “Browse by topic” section on the home page.
+
+Only tags used by at least one published post get a page, so a tag that only appears on drafts never leads to an empty list.
+
+### Choosing good tags
+
+- **Keep the list short.** A few broad topics are easier to browse than dozens of narrow ones.
+- **Tag for readers.** A tag page earns its place when it collects posts someone would want to read together.
+- **Rename labels freely, values carefully.** A label is display text, so changing it is harmless. A value is part of the URL, so changing it moves the tag page and breaks links to the old address.
+- **Prune now and then.** If a tag still has a single post after a long while, fold it into a broader one.
+
+## Authors
+
+Each post has an `author` with a `name` and a `picture`:
+
+```yaml title="Post frontmatter"
+author:
+  name: "Alex Morgan"
+  picture: "/images/avatar-alex-morgan.svg"
+```
+
+From that, the site builds:
+
+- **A byline** with the avatar, date and reading time on every post card and post page.
+- **An author page** with all of their posts. Its URL is made from the name, so Alex Morgan's page is `/authors/alex-morgan/`.
+- **An author box** at the end of each post, and the author's details in the post's structured data.
+
+The `picture` can be a path to an image in `public/images` or a full URL. Posts without an author fall back to the default author in `src/config.ts`.
+
+### Adding a bio
+
+Frontmatter only holds the name and picture, so bios live in `src/config.ts`. Add an entry to `AUTHORS`, keyed by the exact name used in posts:
+
+```ts title="src/config.ts"
+export const AUTHORS: Record<string, { bio?: string; url?: string }> = {
+  'Alex Morgan': {
+    bio: 'Alex writes about publishing workflows and keeping a blog easy to maintain.',
+  },
+};
+```
+
+The bio appears on the author page and in the author box under each post. The optional `url` adds a link to the author's own site.
+
+Because the page URL comes from the name, keep names consistent: “Alex Morgan” and “A. Morgan” would end up as two different authors with two different pages.
+
+## Related posts
+
+At the end of each post, the template suggests up to three related posts. It ranks every other published post by the number of tags it shares with the current one, and uses the publication date to break ties. That's one more reason to tag consistently: two posts on the same topic with different tags won't find each other.
+
+Above them, previous and next links let readers move through the archive in date order, so there is always somewhere to go after the last paragraph.

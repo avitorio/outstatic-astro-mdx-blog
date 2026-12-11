@@ -1,0 +1,64 @@
+{
+  "title": "posts",
+  "type": "object",
+  "properties": {
+    "description": {
+      "title": "Description",
+      "description": "A one or two sentence summary, used on cards, in search results and in the RSS feed.",
+      "required": false,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "seoTitle": {
+      "title": "SEO Title",
+      "description": "Optional title for search results and social cards. Falls back to the post title.",
+      "required": false,
+      "fieldType": "Text",
+      "dataType": "string"
+    },
+    "tags": {
+      "title": "Tags",
+      "description": "",
+      "required": false,
+      "fieldType": "Tags",
+      "dataType": "array",
+      "values": [
+        {
+          "value": "getting-started",
+          "label": "Getting Started"
+        },
+        {
+          "value": "outstatic",
+          "label": "Outstatic"
+        },
+        {
+          "value": "astro",
+          "label": "Astro"
+        },
+        {
+          "value": "mdx",
+          "label": "MDX"
+        },
+        {
+          "value": "writing",
+          "label": "Writing"
+        },
+        {
+          "value": "seo",
+          "label": "SEO"
+        },
+        {
+          "value": "workflow",
+          "label": "Workflow"
+        }
+      ]
+    },
+    "coverImage": {
+      "title": "Cover Image",
+      "description": "1200×630 works best: it is also used as the social card image.",
+      "required": true,
+      "fieldType": "Image",
+      "dataType": "image"
+    }
+  }
+}

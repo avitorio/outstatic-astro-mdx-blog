@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a2675"/>
+      <stop offset="0.55" stop-color="#4b44d6"/>
+      <stop offset="1" stop-color="#7d3fd8"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="#ffffff" stroke-opacity="0.07" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="fade" cx="0.5" cy="0.5" r="0.6">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="gridMask">
+      <rect width="1200" height="630" fill="url(#fade)"/>
+    </mask>
+    <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+    <filter id="shadow" x="-60%" y="-60%" width="220%" height="240%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#120f45" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)" mask="url(#gridMask)"/>
+  <circle cx="170" cy="560" r="230" fill="#ec4899" opacity="0.38" filter="url(#blur)"/>
+  <circle cx="1060" cy="70" r="250" fill="#22d3ee" opacity="0.28" filter="url(#blur)"/>
+
+  <!-- site mark, same artwork as favicon.svg, scaled up -->
+  <g transform="translate(510 225) scale(5.625)" filter="url(#shadow)">
+    <rect width="32" height="32" rx="8" fill="#ffffff"/>
+    <path d="M10 8v16" stroke="#5b5bf0" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+    <path d="M14 11h9M14 16h7M14 21h4.5" stroke="#4b44d6" stroke-width="2.25" stroke-linecap="round"/>
+  </g>
+</svg>

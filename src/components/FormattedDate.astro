@@ -1,0 +1,19 @@
+---
+import { SITE } from '@/config';
+
+interface Props {
+  date: Date;
+  class?: string;
+}
+
+const { date, class: className } = Astro.props;
+// Format in UTC so the date doesn't shift with the build machine's time zone.
+const label = date.toLocaleDateString(SITE.lang, {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+---
+
+<time datetime={date.toISOString()} class={className}>{label}</time>

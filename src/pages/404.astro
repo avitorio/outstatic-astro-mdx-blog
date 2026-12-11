@@ -1,0 +1,49 @@
+---
+import Icon from '@/components/Icon.astro';
+import PostCard from '@/components/PostCard.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPublishedPosts } from '@/lib/posts';
+
+const latest = (await getPublishedPosts()).slice(0, 3);
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for doesn't exist." noindex>
+  <section class="mx-auto max-w-3xl px-4 pt-20 pb-12 text-center sm:px-6 sm:pt-28">
+    <p class="font-serif text-7xl font-semibold tracking-tight text-accent sm:text-8xl">404</p>
+    <h1 class="mt-4 font-serif text-3xl font-semibold tracking-tight text-fg sm:text-4xl">This page doesn't exist</h1>
+    <p class="mx-auto mt-4 max-w-xl text-lg text-muted">
+      The link may be broken, or the post may have moved or been unpublished.
+    </p>
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-strong"
+      >
+        <Icon name="arrow-left" size={16} /> Back home
+      </a>
+      <a
+        href="/blog/"
+        class="inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-fg-soft transition-colors hover:border-accent hover:text-accent"
+      >
+        Browse all posts
+      </a>
+    </div>
+  </section>
+
+  {
+    latest.length > 0 && (
+      <section aria-labelledby="latest-heading" class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 id="latest-heading" class="mb-6 font-serif text-2xl font-semibold tracking-tight text-fg">
+          Latest posts
+        </h2>
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {latest.map((post) => (
+            <li class="flex">
+              <PostCard post={post} headingLevel={3} />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</BaseLayout>

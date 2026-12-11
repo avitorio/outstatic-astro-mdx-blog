@@ -1,0 +1,50 @@
+---
+import PageHeader from '@/components/PageHeader.astro';
+import { SITE } from '@/config';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { authorUrl, getAuthors, getPublishedPosts } from '@/lib/posts';
+
+const authors = getAuthors(await getPublishedPosts());
+---
+
+<BaseLayout title="About" description={`About ${SITE.name} and the people who write it.`}>
+  <PageHeader eyebrow="About" title={`About ${SITE.name}`} description={SITE.description} />
+
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="prose prose-lg max-w-[68ch]">
+      <p>
+        This page lives in <code>src/pages/about.astro</code>. Replace this text with a few sentences about you, what you
+        write about and how readers can reach you.
+      </p>
+      <h2>How this blog works</h2>
+      <p>
+        Posts are Markdown and MDX files stored in this site's GitHub repository, in <code>outstatic/content/posts</code>.
+        They are written and edited with <a href="https://outstatic.com">Outstatic</a>, which saves every change back to
+        the repository. The site itself is built with <a href="https://astro.build">Astro</a> into plain static files,
+        so it is fast to load and can be hosted almost anywhere.
+      </p>
+      <p>
+        You can follow new posts with the <a href="/rss.xml">RSS feed</a>.
+      </p>
+      <h2>Authors</h2>
+    </div>
+
+    <ul class="mt-6 grid max-w-[68ch] gap-4 sm:grid-cols-2">
+      {
+        authors.map((author) => (
+          <li>
+            <a href={authorUrl(author)} class="group flex items-center gap-4 rounded-xl border border-border p-4 transition-colors hover:border-accent">
+              <img src={author.picture} alt="" width="48" height="48" class="size-12 rounded-full ring-1 ring-border" loading="lazy" />
+              <span>
+                <span class="block font-semibold text-fg group-hover:text-accent">{author.name}</span>
+                <span class="block text-sm text-muted">
+                  {author.count} {author.count === 1 ? 'post' : 'posts'}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

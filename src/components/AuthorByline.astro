@@ -1,0 +1,33 @@
+---
+import FormattedDate from '@/components/FormattedDate.astro';
+import { authorUrl, getAuthor, readingTime, type Post } from '@/lib/posts';
+
+interface Props {
+  post: Post;
+  size?: 'sm' | 'md';
+}
+
+const { post, size = 'sm' } = Astro.props;
+const author = getAuthor(post);
+const minutes = readingTime(post.body);
+const avatar = size === 'md' ? 'size-10' : 'size-7';
+---
+
+<div class:list={['relative z-10 flex items-center gap-3 text-muted', size === 'md' ? 'text-sm' : 'text-xs']}>
+  <img src={author.picture} alt="" width="40" height="40" class:list={['rounded-full bg-surface ring-1 ring-border', avatar]} loading="lazy" decoding="async" />
+  <div class:list={[size === 'md' ? 'leading-snug' : 'flex flex-wrap items-center gap-x-1.5']}>
+    <a href={authorUrl(author)} class="font-medium text-fg-soft hover:text-accent">{author.name}</a>
+    {size === 'md' ? (
+      <p>
+        <FormattedDate date={post.data.publishedAt} /> <span aria-hidden="true">·</span> {minutes} min read
+      </p>
+    ) : (
+      <>
+        <span aria-hidden="true">·</span>
+        <FormattedDate date={post.data.publishedAt} />
+        <span aria-hidden="true">·</span>
+        <span>{minutes} min read</span>
+      </>
+    )}
+  </div>
+</div>

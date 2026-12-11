@@ -1,0 +1,27 @@
+---
+/**
+ * A prominent link to another page or site.
+ *
+ * <LinkCard href="https://outstatic.com/docs" title="Outstatic docs" description="Optional description" />
+ */
+import Icon from '@/components/Icon.astro';
+
+interface Props {
+  href: string;
+  title: string;
+  description?: string;
+}
+
+const { href, title, description } = Astro.props;
+const external = /^https?:\/\//.test(href);
+const host = external ? new URL(href).hostname.replace(/^www\./, '') : undefined;
+---
+
+<a href={href} class="link-card not-prose" rel={external ? 'noopener' : undefined}>
+  <span>
+    <span class="link-card__title block">{title}</span>
+    {description && <span class="link-card__description block">{description}</span>}
+    {host && <span class="link-card__meta block">{host}</span>}
+  </span>
+  <Icon name={external ? 'link' : 'arrow-right'} class="link-card__arrow" />
+</a>

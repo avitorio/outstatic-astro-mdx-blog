@@ -1,0 +1,23 @@
+---
+import PostCard from '@/components/PostCard.astro';
+import type { Post } from '@/lib/posts';
+
+interface Props {
+  posts: Post[];
+  headingLevel?: 2 | 3;
+  /** Load the first cover eagerly when the grid starts above the fold. */
+  eagerFirst?: boolean;
+}
+
+const { posts, headingLevel = 2, eagerFirst = false } = Astro.props;
+---
+
+<ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  {
+    posts.map((post, index) => (
+      <li class="flex">
+        <PostCard post={post} headingLevel={headingLevel} eager={eagerFirst && index === 0} />
+      </li>
+    ))
+  }
+</ul>

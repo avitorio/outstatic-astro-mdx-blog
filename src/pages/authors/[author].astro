@@ -1,0 +1,63 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PostGrid from '@/components/PostGrid.astro';
+import { SITE } from '@/config';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { absoluteUrl, authorUrl, getAuthor, getAuthors, getPublishedPosts, type Author, type Post } from '@/lib/posts';
+
+// Authors come from the `author` object in each post's frontmatter;
+// the URL slug is derived from the author's name.
+export const getStaticPaths = (async () => {
+  const posts = await getPublishedPosts();
+  return getAuthors(posts).map((author) => ({
+    params: { author: author.slug },
+    props: {
+      author,
+      posts: posts.filter((post) => getAuthor(post).slug === author.slug),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  author: Author;
+  posts: Post[];
+}
+
+const { author, posts } = Astro.props;
+const description = author.bio ?? `Posts by ${author.name} on ${SITE.name}.`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: author.name,
+    url: absoluteUrl(authorUrl(author), Astro.site),
+    image: absoluteUrl(author.picture, Astro.site),
+    description: author.bio,
+    sameAs: author.url ? [author.url] : undefined,
+  },
+};
+---
+
+<BaseLayout title={author.name} description={description} jsonLd={jsonLd}>
+  <header class="mx-auto flex max-w-6xl flex-col items-start gap-6 px-4 pt-14 pb-10 sm:flex-row sm:items-center sm:px-6 sm:pt-20">
+    <img src={author.picture} alt="" width="96" height="96" class="size-24 rounded-full bg-surface ring-1 ring-border" />
+    <div>
+      <p class="mb-2 text-sm font-semibold tracking-wider text-accent uppercase">Author</p>
+      <h1 class="font-serif text-4xl font-semibold tracking-tight text-fg sm:text-5xl">{author.name}</h1>
+      {author.bio && <p class="mt-3 max-w-2xl text-lg text-muted">{author.bio}</p>}
+      <p class="mt-2 text-sm text-muted">
+        {posts.length} {posts.length === 1 ? 'post' : 'posts'}
+        {author.url && (
+          <>
+            <span aria-hidden="true"> · </span>
+            <a href={author.url} class="text-accent hover:underline" rel="me noopener">Website</a>
+          </>
+        )}
+      </p>
+    </div>
+  </header>
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <PostGrid posts={posts} eagerFirst />
+  </div>
+</BaseLayout>

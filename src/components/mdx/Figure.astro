@@ -1,0 +1,29 @@
+---
+/**
+ * An image with an optional caption.
+ *
+ * <Figure src="/images/photo.jpg" alt="Describe the image" caption="Optional caption" />
+ */
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  width?: number;
+  height?: number;
+}
+
+const { src, alt, caption, width, height } = Astro.props;
+const hasSlot = Astro.slots.has('default');
+---
+
+<figure class="figure">
+  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  {
+    (caption || hasSlot) && (
+      <figcaption>
+        {caption}
+        <slot />
+      </figcaption>
+    )
+  }
+</figure>

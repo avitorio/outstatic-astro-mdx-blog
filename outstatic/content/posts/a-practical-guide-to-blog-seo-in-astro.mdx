@@ -1,0 +1,96 @@
+---
+title: "A practical guide to blog SEO in Astro"
+seoTitle: "Blog SEO in Astro: titles, canonical URLs, social cards and sitemaps"
+status: "published"
+description: "What this template puts in the head of every page, why each tag matters, and the few things that are still up to you."
+coverImage: "/images/cover-seo.jpg"
+publishedAt: "2026-11-10T10:00:00.000Z"
+tags:
+  - label: "SEO"
+    value: "seo"
+  - label: "Astro"
+    value: "astro"
+author:
+  name: "Sam Rivera"
+  picture: "/images/avatar-sam-rivera.svg"
+slug: "a-practical-guide-to-blog-seo-in-astro"
+---
+
+Search engines and social networks read the same handful of tags on every page: a title, a description, a canonical URL and a preview image. Get those right, and the rest of SEO is mostly about writing things people want to read.
+
+This template sets all of them for you. Here is what it does, where to change it, and what's left for you to do.
+
+## One component for the head
+
+Every page renders its `<head>` through one component, `src/components/BaseHead.astro`. Pages pass in what they know, such as a title, a description or an image, and the component falls back to the defaults in `src/config.ts` for anything missing. To add a tag to every page, that's the only file you need to edit.
+
+## Titles
+
+The title is the link people click in search results, so it deserves a moment of thought.
+
+- Pages use the `titleTemplate` from `src/config.ts`, which adds the site name: `About | Margin Notes`.
+- The home page uses the site name on its own.
+- Posts use their title, unless you fill in the optional **SEO Title** field. Use it when the best headline for readers isn't the best line for a results page, for example to name the topic more plainly or to shorten a long title.
+
+This post is a good example: its headline is “A practical guide to blog SEO in Astro”, while its SEO title spells out what the guide covers.
+
+## Descriptions
+
+The **Description** field becomes the meta description, the text under the link in search results. It also appears on post cards and in the RSS feed, so it does three jobs at once. Aim for one or two plain sentences that tell the reader what they'll get. Search engines may show a different excerpt, but the description is the one you control.
+
+Pages without their own description use the site description from `src/config.ts`.
+
+## Canonical URLs
+
+Every page declares a canonical URL: the address search engines should treat as the original. It's built from `SITE_URL` and the page path, always with a trailing slash, so `/blog/my-post` and `/blog/my-post/` don't compete with each other.
+
+<Callout type="warning" title="Set SITE_URL before you launch">
+Until you set it, canonical URLs and social images point at `https://example.com`. Set `SITE_URL` in your host's environment settings, or in a `.env` file for local builds.
+</Callout>
+
+## Social cards
+
+When someone shares a link, social networks read Open Graph and Twitter card tags to build the preview. Every post page includes:
+
+- `og:title`, `og:description` and `og:url`, matching the title, description and canonical URL;
+- `og:image`, the post's cover image as an absolute URL, because previews can't resolve relative paths;
+- `og:type` set to `article`, with `article:published_time` and an `article:tag` for each tag;
+- `twitter:card` set to `summary_large_image`, so the image is shown at full width.
+
+Use 1200×630 cover images in JPG or PNG. Many social networks don't display SVG images in previews, which is why the sample covers are JPG files, with their SVG sources kept next to them. Pages without a cover use `public/images/og-default.png`.
+
+## Structured data
+
+Structured data describes a page in a vocabulary search engines understand, using JSON-LD. Post pages include a `BlogPosting` with the headline, description, image, publication date and author. The home page describes the site as a `WebSite` and the blog as a `Blog` that lists its latest posts. Author pages describe the author as a `Person`.
+
+To check the output, paste a post URL into a structured data testing tool after you deploy.
+
+## Sitemap, feed and robots.txt
+
+- **Sitemap.** The sitemap integration writes `sitemap-index.xml` at build time, listing every page Astro generates. Drafts never get a page, so they never appear in it. The 404 page is filtered out.
+- **RSS.** `/rss.xml` lists every published post with its title, description, date, author and tags. Every page links to it with `rel="alternate"`, so feed readers can find it from any URL.
+- **robots.txt.** It's generated at build time, allows all crawlers, and points to the sitemap at your `SITE_URL`, so it stays correct if your domain changes.
+
+## Speed is part of SEO
+
+Fast pages are easier to crawl and more pleasant to read. The template keeps pages light by default:
+
+- Every page is static HTML, generated at build time.
+- There is no client-side framework. The interactive parts, such as the theme toggle, the mobile menu, tabs and copy buttons, are a few small scripts.
+- Fonts are bundled with the site, not loaded from a third-party service.
+- Images have explicit dimensions, so the layout doesn't jump while they load, and images further down the page load lazily.
+
+If you upload large photos, compress them first. A 1200×630 cover rarely needs more than a couple of hundred kilobytes.
+
+## Before you publish
+
+A short checklist for launch day:
+
+1. `SITE_URL` is set to your real domain.
+2. The site name, description and default author in `src/config.ts` are yours.
+3. `public/images/og-default.png` is replaced with your own image.
+4. Each post has a description and a 1200×630 cover image.
+5. Slugs are short, readable and final.
+6. Your sitemap, `/sitemap-index.xml`, is submitted to the search engines you care about.
+
+After that, the work that matters most is the writing itself. Clear titles, useful posts and honest descriptions do more than any tag.
