@@ -1,0 +1,52 @@
+# What this repository holds and how it is edited. Outstatic reads this file
+# from the root of the repository.
+
+media:
+  - { name: images, label: Images, input: public/images }
+
+# Fields that every collection has.
+components:
+  title: { type: string, required: true }
+  status:
+    type: select
+    required: true
+    default: published
+    description: The site leaves out drafts.
+    options:
+      values:
+        - { value: published, label: Published }
+        - { value: draft, label: Draft }
+  publishedAt: { type: date, label: Published at, required: true }
+  author:
+    fields:
+      - { name: name, type: string }
+      - { name: picture, type: image }
+  slug:
+    type: string
+    description: The end of the page's address. Left empty, it is the name of the file.
+  tags:
+    list: true
+    fields:
+      - { name: label, type: string, required: true }
+      - { name: value, type: string, required: true, description: "In lowercase with dashes, such as getting-started." }
+
+content:
+  - name: posts
+    icon: file-text
+    type: collection
+    path: outstatic/content/posts
+    filename: "{primary}.mdx"
+    view:
+      fields: [coverImage, title, status, publishedAt]
+      default: { sort: publishedAt, order: desc }
+    fields:
+      - { name: title, component: title }
+      - { name: status, component: status }
+      - { name: description, type: text, description: "One or two sentences, used on cards, in search results and in the RSS feed." }
+      - { name: seoTitle, label: SEO title, type: string, description: "For search results and social cards. Left empty, it is the title of the post." }
+      - { name: coverImage, label: Cover image, type: image, description: "1200×630 works best: it is also the social card." }
+      - { name: publishedAt, component: publishedAt }
+      - { name: tags, component: tags }
+      - { name: author, component: author }
+      - { name: slug, component: slug }
+      - { name: body, type: rich-text }
